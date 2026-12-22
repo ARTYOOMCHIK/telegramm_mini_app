@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AV.dev — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white p-4">
+  <h1 id="greeting" class="text-xl font-bold">Загрузка...</h1>
+  <button id="sendBtn" class="mt-4 w-full rounded-xl bg-emerald-500 py-3 font-semibold text-slate-950">
+    Отправить данные боту
+  </button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();  // сообщаем Telegram, что приложение загрузилось
+    tg.expand(); // разворачиваем на всю высоту окна
+
+    const user = tg.initDataUnsafe?.user;
+    document.getElementById('greeting').textContent = user
+      ? `Привет, ${user.first_name}!`
+      : 'Открыто вне Telegram';
+
+    document.getElementById('sendBtn').addEventListener('click', () => {
+      tg.sendData(JSON.stringify({ action: 'order', status: 'ok' }));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
