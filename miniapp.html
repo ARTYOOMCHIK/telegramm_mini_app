@@ -3,28 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AV.dev — Mini App</title>
+  <title>AV.dev — Калькулятор и заявка</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-950 text-white p-4">
-  <h1 id="greeting" class="text-xl font-bold">Загрузка...</h1>
-  <button id="sendBtn" class="mt-4 w-full rounded-xl bg-emerald-500 py-3 font-semibold text-slate-950">
-    Отправить данные боту
-  </button>
+<body class="bg-slate-950 text-slate-100 p-4 min-h-screen font-sans">
+  <div class="max-w-md mx-auto space-y-5 pb-8">
+    <!-- Заголовок -->
+    <div>
+      <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">AV.dev</p>
+      <h1 id="greeting" class="text-2xl font-bold mt-1">Оценить проект</h1>
+      <p class="text-sm text-slate-400 mt-1">Выберите параметры, чтобы получить расчёт и отправить заявку.</p>
+    </div>
+
+    <!-- Тип проекта -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-300">Что нужно разработать?</label>
+      <div class="grid grid-cols-1 gap-2" id="projectTypes">
+        <button type="button" data-type="Сайт-визитка / Лендинг" data-price="15000" data-days="3"
+          class="type-btn text-left p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 flex justify-between items-center transition">
+          <span class="font-medium text-sm">Сайт-визитка / Лендинг</span>
+          <span class="text-xs text-emerald-400 font-semibold">от 15 000 ₽</span>
+        </button>
+        <button type="button" data-type="Telegram-бот" data-price="12000" data-days="3"
+          class="type-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900 flex justify-between items-center transition">
+          <span class="font-medium text-sm">Telegram-бот под ключ</span>
+          <span class="text-xs text-slate-400 font-semibold">от 12 000 ₽</span>
+        </button>
+        <button type="button" data-type="Telegram Mini App + Бот" data-price="25000" data-days="5"
+          class="type-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900 flex justify-between items-center transition">
+          <span class="font-medium text-sm">Telegram Mini App + Бот</span>
+          <span class="text-xs text-slate-400 font-semibold">от 25 000 ₽</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Доп. опции -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-slate-300">Дополнительно</label>
+      <div class="space-y-2">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+          <span class="flex items-center gap-3 text-sm">
+            <input type="checkbox" class="addon-cb accent-emerald-500 w-4 h-4" data-name="Интеграция с БД (SQLite/PostgreSQL)" data-price="4000" data-days="1" />
+            База данных (Zero-Loss)
+          </span>
+          <span class="text-xs text-slate-400">+4 000 ₽</span>
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+          <span class="flex items-center gap-3 text-sm">
+            <input type="checkbox" class="addon-cb accent-emerald-500 w-4 h-4" data-name="Админ-панель / уведомления" data-price="5000" data-days="1" />
+            Админка / уведомления в TG
+          </span>
+          <span class="text-xs text-slate-400">+5 000 ₽</span>
+        </label>
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+          <span class="flex items-center gap-3 text-sm">
+            <input type="checkbox" class="addon-cb accent-emerald-500 w-4 h-4" data-name="Деплой на VPS + HTTPS" data-price="3000" data-days="1" />
+            Запуск на сервере + HTTPS
+          </span>
+          <span class="text-xs text-slate-400">+3 000 ₽</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Поля заявки -->
+    <div class="space-y-3">
+      <div>
+        <label for="contact" class="block text-sm font-medium text-slate-300 mb-1">Как с вами связаться?</label>
+        <input id="contact" type="text" placeholder="@username или телефон"
+          class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+      <div>
+        <label for="comment" class="block text-sm font-medium text-slate-300 mb-1">Коротко о задаче</label>
+        <textarea id="comment" rows="3" placeholder="Например: нужен лендинг для автосервиса с записью в Telegram"
+          class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+      </div>
+    </div>
+
+    <!-- Итог -->
+    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+      <div>
+        <p class="text-xs text-slate-400">Ориентировочная стоимость</p>
+        <p id="totalPrice" class="text-xl font-bold text-emerald-400">15 000 ₽</p>
+      </div>
+      <div class="text-right">
+        <p class="text-xs text-slate-400">Срок</p>
+        <p id="totalDays" class="text-sm font-semibold text-white">~3 дня</p>
+      </div>
+    </div>
+
+    <!-- Кнопка отправки -->
+    <button id="sendBtn"
+      class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] py-3.5 font-semibold text-slate-950 transition">
+      Отправить заявку
+    </button>
+    <p id="errorMsg" class="text-xs text-red-400 text-center hidden"></p>
+  </div>
 
   <script>
     const tg = window.Telegram.WebApp;
-    tg.ready();  // сообщаем Telegram, что приложение загрузилось
-    tg.expand(); // разворачиваем на всю высоту окна
+    tg.ready();
+    tg.expand();
 
     const user = tg.initDataUnsafe?.user;
-    document.getElementById('greeting').textContent = user
-      ? `Привет, ${user.first_name}!`
-      : 'Открыто вне Telegram';
+    if (user?.first_name) {
+      document.getElementById('greeting').textContent = `Привет, ${user.first_name}!`;
+    }
 
+    // Автоподстановка username если есть
+    const contactInput = document.getElementById('contact');
+    if (user?.username) {
+      contactInput.value = `@${user.username}`;
+    }
+
+    let selectedType = {
+      name: 'Сайт-визитка / Лендинг',
+      price: 15000,
+      days: 3
+    };
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function updateTotal() {
+      let price = selectedType.price;
+      let days = selectedType.days;
+
+      document.querySelectorAll('.addon-cb:checked').forEach(cb => {
+        price += Number(cb.dataset.price);
+        days += Number(cb.dataset.days);
+      });
+
+      document.getElementById('totalPrice').textContent = formatPrice(price);
+      document.getElementById('totalDays').textContent = `~${days} дн.`;
+      return { price, days };
+    }
+
+    // Переключение типа проекта
+    document.querySelectorAll('.type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.type-btn').forEach(b => {
+          b.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+          b.classList.add('border-slate-800', 'bg-slate-900');
+          b.querySelector('span:last-child').classList.replace('text-emerald-400', 'text-slate-400');
+        });
+        btn.classList.remove('border-slate-800', 'bg-slate-900');
+        btn.classList.add('border-emerald-500', 'bg-emerald-500/10');
+        btn.querySelector('span:last-child').classList.replace('text-slate-400', 'text-emerald-400');
+
+        selectedType = {
+          name: btn.dataset.type,
+          price: Number(btn.dataset.price),
+          days: Number(btn.dataset.days)
+        };
+        updateTotal();
+      });
+    });
+
+    // Пересчёт при клике на чекбоксы
+    document.querySelectorAll('.addon-cb').forEach(cb => {
+      cb.addEventListener('change', updateTotal);
+    });
+
+    // Отправка в бота
     document.getElementById('sendBtn').addEventListener('click', () => {
-      tg.sendData(JSON.stringify({ action: 'order', status: 'ok' }));
+      const contact = contactInput.value.trim();
+      const comment = document.getElementById('comment').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (!contact) {
+        errorMsg.textContent = 'Укажите контакт для связи (@username или телефон)';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      errorMsg.classList.add('hidden');
+
+      const addons = Array.from(document.querySelectorAll('.addon-cb:checked')).map(cb => cb.dataset.name);
+      const { price, days } = updateTotal();
+
+      const payload = {
+        action: 'new_lead',
+        project_type: selectedType.name,
+        addons: addons,
+        price: price,
+        days: days,
+        contact: contact,
+        comment: comment || 'Без комментария'
+      };
+
+      tg.sendData(JSON.stringify(payload));
       tg.close();
     });
   </script>
