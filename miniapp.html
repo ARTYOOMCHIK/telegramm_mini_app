@@ -13,24 +13,24 @@
     <div>
       <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">AV.dev</p>
       <h1 id="greeting" class="text-2xl font-bold mt-1">Оценить проект</h1>
-      <p class="text-sm text-slate-400 mt-1">Выберите параметры, чтобы получить расчёт и отправить заявку.</p>
+      <p class="text-sm text-slate-400 mt-1">Выберите параметры, чтобы получить предварительный расчёт и отправить заявку.</p>
     </div>
 
     <!-- Тип проекта -->
     <div class="space-y-2">
       <label class="block text-sm font-medium text-slate-300">Что нужно разработать?</label>
       <div class="grid grid-cols-1 gap-2" id="projectTypes">
-        <button type="button" data-type="Сайт-визитка / Лендинг" data-price="15000" data-days="3"
+        <button type="button" data-type="Сайт-визитка / Лендинг" data-price="15000" data-days="6"
           class="type-btn text-left p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 flex justify-between items-center transition">
           <span class="font-medium text-sm">Сайт-визитка / Лендинг</span>
           <span class="text-xs text-emerald-400 font-semibold">от 15 000 ₽</span>
         </button>
-        <button type="button" data-type="Telegram-бот" data-price="12000" data-days="3"
+        <button type="button" data-type="Telegram-бот" data-price="12000" data-days="6"
           class="type-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900 flex justify-between items-center transition">
           <span class="font-medium text-sm">Telegram-бот под ключ</span>
           <span class="text-xs text-slate-400 font-semibold">от 12 000 ₽</span>
         </button>
-        <button type="button" data-type="Telegram Mini App + Бот" data-price="25000" data-days="5"
+        <button type="button" data-type="Telegram Mini App + Бот" data-price="25000" data-days="7"
           class="type-btn text-left p-3 rounded-xl border border-slate-800 bg-slate-900 flex justify-between items-center transition">
           <span class="font-medium text-sm">Telegram Mini App + Бот</span>
           <span class="text-xs text-slate-400 font-semibold">от 25 000 ₽</span>
@@ -40,7 +40,7 @@
 
     <!-- Доп. опции -->
     <div class="space-y-2">
-      <label class="block text-sm font-medium text-slate-300">Дополнительно</label>
+      <label class="block text-sm font-medium text-slate-300">Дополнительно (опции)</label>
       <div class="space-y-2">
         <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
           <span class="flex items-center gap-3 text-sm">
@@ -69,8 +69,8 @@
     <!-- Поля заявки -->
     <div class="space-y-3">
       <div>
-        <label for="contact" class="block text-sm font-medium text-slate-300 mb-1">Как с вами связаться?</label>
-        <input id="contact" type="text" placeholder="@username или телефон"
+        <label for="contact" class="block text-sm font-medium text-slate-300 mb-1">Telegram или ВКонтакте для связи *</label>
+        <input id="contact" type="text" placeholder="@username или ссылка на профиль ВК"
           class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
       </div>
       <div>
@@ -88,9 +88,13 @@
       </div>
       <div class="text-right">
         <p class="text-xs text-slate-400">Срок</p>
-        <p id="totalDays" class="text-sm font-semibold text-white">~3 дня</p>
+        <p id="totalDays" class="text-sm font-semibold text-white">~6 дн.</p>
       </div>
     </div>
+
+    <p class="text-[11px] leading-relaxed text-slate-400 text-center">
+      Расчёт предварительный. В базу входит код + инструкция по запуску. Оплата 50/50, гарантия 14 дней на баги по ТЗ. Связь только письменно (Telegram / ВК).
+    </p>
 
     <!-- Кнопка отправки -->
     <button id="sendBtn"
@@ -110,7 +114,6 @@
       document.getElementById('greeting').textContent = `Привет, ${user.first_name}!`;
     }
 
-    // Автоподстановка username если есть
     const contactInput = document.getElementById('contact');
     if (user?.username) {
       contactInput.value = `@${user.username}`;
@@ -119,7 +122,7 @@
     let selectedType = {
       name: 'Сайт-визитка / Лендинг',
       price: 15000,
-      days: 3
+      days: 6
     };
 
     function formatPrice(num) {
@@ -140,7 +143,6 @@
       return { price, days };
     }
 
-    // Переключение типа проекта
     document.querySelectorAll('.type-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.type-btn').forEach(b => {
@@ -161,19 +163,17 @@
       });
     });
 
-    // Пересчёт при клике на чекбоксы
     document.querySelectorAll('.addon-cb').forEach(cb => {
       cb.addEventListener('change', updateTotal);
     });
 
-    // Отправка в бота
     document.getElementById('sendBtn').addEventListener('click', () => {
       const contact = contactInput.value.trim();
       const comment = document.getElementById('comment').value.trim();
       const errorMsg = document.getElementById('errorMsg');
 
       if (!contact) {
-        errorMsg.textContent = 'Укажите контакт для связи (@username или телефон)';
+        errorMsg.textContent = 'Укажите Telegram (@username) или ссылку на ВКонтакте';
         errorMsg.classList.remove('hidden');
         return;
       }
